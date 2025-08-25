@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Series con Web Workers</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: url('https://static.wikia.nocookie.net/memes-pedia/images/c/c9/Oia-uia.gif/revision/latest/scale-to-width/360?cb=20250307075558&path-prefix=es') no-repeat center center fixed;
+      background-size: cover;
+      background-color: #1a1a1a;
+    }
+  
+    h2 {
+      color: #fdfdfd;
+      margin-top: 0;
+      margin-bottom: 18px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 1px 2px 8px #fff8;
+    }
+    label {
+      font-weight: 500;
+      color: #fffefe;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .input-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 18px;
+      align-items: flex-start;
+    }
+    #limite {
+      width: 90px;
+      padding: 6px 8px;
+      border-radius: 5px;
+      border: 1.5px solid #d72631;
+      font-size: 1rem;
+      margin-right: 10px;
+      background: #fff;
+      color: #222;
+    }
+    #parrafo {
+      width: 260px;
+      height: 60px;
+      border-radius: 6px;
+      border: 1.5px solid #077b8a;
+      padding: 8px;
+      font-size: 1rem;
+      resize: vertical;
+      background: #f7fafd;
+      color: #222;
+    }
+    #palabra {
+      width: 120px;
+      border-radius: 6px;
+      border: 1.5px solid #5cdb95;
+      padding: 8px;
+      font-size: 1rem;
+      background: #f7fafd;
+      color: #222;
+    }
+    #generar {
+      background: linear-gradient(90deg, #d72631 60%, #077b8a 100%);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 1s, box-shadow 1s;
+      transition-duration: 2s;
+      margin-left: 10px;
+      margin-top: 0;
+      height: 42px;
+      box-shadow: 0 2px 8px #d7263122;
+      letter-spacing: 1px;
+    }
+    #generar:hover {
+      background: linear-gradient(90deg, #077b8a 60%, #d72631 100%);
+      box-shadow: 0 4px 16px #d7263144;
+        transition-duration: 2s;
+    }
+    h3 {
+      color: #077b8a;
+      margin-bottom: 8px;
+      margin-top: 28px;
+      font-weight: 600;
+      text-shadow: 1px 2px 8px #fff8;
+    }
+    #salida {
+      background: #060606;
+      border-radius: 8px;
+      padding: 16px;
+      min-height: 60px;
+      font-size: 1rem;
+      color: #ffffff;
+      border: 1.5px solid #e0e6ef;
+      white-space: pre-wrap;
+      box-shadow: 0 2px 8px #077b8a22;
+    }
+    @media (max-width: 800px) {
+      .container {
+        padding: 12px 4vw;
+      }
+      .input-row {
+        flex-direction: column;
+        gap: 8px;
+      }
+      #parrafo, #palabra {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <audio id="audio-fondo" src="Audio/videoplayback(1).mp3" autoplay loop></audio>
+  <div class="container">
+    <h2>Generar Series en Paralelo</h2>
+
+    <div class="input-row">
+      <div>
+        <label for="limite">Cantidad de números primos:</label>
+        <input type="number" id="limite" value="10" min="1">
+      </div>
+      <div>
+        <label for="parrafo">Párrafo:</label>
+        <textarea id="parrafo" placeholder="Escribe un párrafo aquí"></textarea>
+      </div>
+      <div>
+        <label for="palabra">Palabra a buscar:</label>
+        <input type="text" id="palabra" placeholder="Palabra">
+      </div>
+      <button id="generar">Generar</button>
+    </div>
+
+    <h3>Resultados:</h3>
+    <pre id="salida"></pre>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
